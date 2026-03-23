@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElektroBest.de – Günstige Elektrofahrzeuge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & VARS ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #111111;
+  --bg-card: #161616;
+  --bg-card-hover: #1c1c1c;
+  --bg-elevated: #1a1a1a;
+  --text-primary: #f0f0f0;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --accent: #4ade80;
+  --accent-dim: #22c55e;
+  --accent-glow: rgba(74, 222, 128, 0.15);
+  --accent-glow-strong: rgba(74, 222, 128, 0.3);
+  --border: #222222;
+  --border-light: #2a2a2a;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+.mono { font-family: 'Space Mono', monospace; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 8px var(--accent-glow); }
+  50% { box-shadow: 0 0 20px var(--accent-glow-strong); }
+}
+.page-enter { animation: pageIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.fade-up:nth-child(1) { animation-delay: 0.05s; }
+.fade-up:nth-child(2) { animation-delay: 0.10s; }
+.fade-up:nth-child(3) { animation-delay: 0.15s; }
+.fade-up:nth-child(4) { animation-delay: 0.20s; }
+.fade-up:nth-child(5) { animation-delay: 0.25s; }
+.fade-up:nth-child(6) { animation-delay: 0.30s; }
+.fade-up:nth-child(7) { animation-delay: 0.35s; }
+.fade-up:nth-child(8) { animation-delay: 0.40s; }
+.pulse-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent); display: inline-block;
+  animation: pulseGlow 2s infinite;
+}
+
+/* ─── LAYOUT ─── */
+.container { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+
+/* ─── HEADER ─── */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.header.scrolled {
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom-color: var(--border);
+}
+.header-inner {
+  max-width: 1320px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px; padding: 0 clamp(16px, 4vw, 48px);
+}
+.header-logo { height: 38px; object-fit: contain; cursor: pointer; }
+.header-nav { display: flex; align-items: center; gap: 32; }
+.header-nav a {
+  font-size: 14px; font-weight: 400; letter-spacing: 0.01em;
+  color: var(--text-secondary); transition: color 0.2s;
+}
+.header-nav a:hover, .header-nav a.active { color: var(--text-primary); }
+.header-right { display: flex; align-items: center; gap: 16; }
+.header-phone {
+  display: flex; align-items: center; gap: 8;
+  color: var(--accent); font-size: 13px; font-weight: 500;
+}
+.btn-cart {
+  background: none; border: 1px solid var(--border-light);
+  border-radius: 50%; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-primary); transition: border-color 0.2s;
+}
+.btn-cart:hover { border-color: var(--text-muted); }
+.header-spacer { height: 72px; }
+
+@media (max-width: 768px) {
+  .header-nav { display: none; }
+  .header-phone-text { display: none; }
+}
+
+/* ─── HERO ─── */
+.hero {
+  padding: clamp(48px, 10vw, 100px) 0 clamp(40px, 8vw, 80px);
+  position: relative;
+}
+.hero-glow {
+  position: absolute; top: -40px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none; filter: blur(80px); opacity: 0.4;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8;
+  background: var(--bg-elevated); border: 1px solid var(--border-light);
+  border-radius: 100px; padding: 8px 16px; margin-bottom: 28px;
+  font-size: 12px; color: var(--accent); font-weight: 500;
+}
+.hero h1 {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 800; line-height: 1.05;
+  letter-spacing: -0.03em; margin-bottom: 20px; max-width: 800px;
+}
+.hero h1 .gradient {
+  background: linear-gradient(135deg, var(--accent) 0%, #86efac 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  font-size: clamp(15px, 1.8vw, 18px); color: var(--text-secondary);
+  max-width: 540px; line-height: 1.65; font-weight: 300; margin-bottom: 36px;
+}
+.hero-actions { display: flex; gap: 12; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--accent); color: #000; border: none;
+  border-radius: var(--radius-sm); padding: 14px 28px;
+  font-size: 14px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 8;
+  transition: box-shadow 0.3s;
+}
+.btn-primary:hover { box-shadow: 0 0 30px var(--accent-glow-strong); }
+.btn-secondary {
+  background: transparent; color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm); padding: 14px 28px;
+  font-size: 14px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 8;
+  transition: border-color 0.2s;
+}
+.btn-secondary:hover { border-color: var(--text-muted); }
+
+/* ─── TRUST BAR ─── */
+.trust-bar {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px; background: var(--border); border-radius: var(--radius);
+  overflow: hidden; margin-bottom: 56px;
+}
+.trust-item {
+  background: var(--bg-secondary); padding: 24px 28px;
+  display: flex; align-items: center; gap: 16;
+}
+.trust-icon {
+  width: 44px; height: 44px; border-radius: var(--radius-xs);
+  background: var(--accent-glow); border: 1px solid rgba(74,222,128,0.15);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); flex-shrink: 0;
+}
+.trust-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.trust-item p { font-size: 12px; color: var(--text-muted); font-weight: 300; }
+
+/* ─── FEATURED ─── */
+.featured {
+  background: linear-gradient(135deg, var(--bg-card) 0%, #0f1a12 100%);
+  border-radius: var(--radius); border: 1px solid var(--border);
+  overflow: hidden; display: grid;
+  grid-template-columns: 1fr 1fr; min-height: 400px;
+  margin-bottom: 72px; cursor: pointer;
+  transition: border-color 0.3s;
+}
+.featured:hover { border-color: var(--border-light); }
+.featured-info { padding: clamp(32px, 4vw, 56px); display: flex; flex-direction: column; justify-content: center; }
+.featured-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.15em;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 16px;
+}
+.featured-info h2 {
+  font-size: clamp(28px, 4vw, 44px); font-weight: 800;
+  letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px;
+}
+.featured-info .desc {
+  font-size: 15px; color: var(--text-secondary); line-height: 1.6;
+  font-weight: 300; margin-bottom: 24px; max-width: 400px;
+}
+.featured-price { display: flex; align-items: baseline; gap: 12; margin-bottom: 24px; }
+.featured-price .amount { font-size: 36px; font-weight: 700; }
+.featured-price .tax { font-size: 13px; color: var(--text-muted); }
+.featured-image {
+  background: #0a0f0c; display: flex; align-items: center;
+  justify-content: center; padding: 24px; position: relative; overflow: hidden;
+}
+.featured-image-glow {
+  position: absolute; width: 300px; height: 300px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  filter: blur(60px); opacity: 0.5;
+}
+.featured-image img {
+  max-width: 90%; max-height: 340px; object-fit: contain;
+  position: relative; z-index: 1;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+}
+@media (max-width: 768px) {
+  .featured { grid-template-columns: 1fr; }
+  .featured-image { min-height: 260px; }
+}
+
+/* ─── PRODUCTS SECTION ─── */
+.products-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 36px; flex-wrap: wrap; gap: 20;
+}
+.products-header h2 { font-size: clamp(24px, 3vw, 36px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+.products-header .count { font-size: 14px; color: var(--text-muted); font-weight: 300; }
+.filter-tabs { display: flex; gap: 6; flex-wrap: wrap; }
+.filter-tab {
+  background: var(--bg-elevated); color: var(--text-secondary);
+  border: 1px solid var(--border-light); border-radius: 100px;
+  padding: 8px 16px; font-size: 12px; font-weight: 500; transition: all 0.2s;
+}
+.filter-tab.active, .filter-tab:hover {
+  background: var(--accent); color: #000; border-color: var(--accent);
+}
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20; padding-bottom: 80px;
+}
+
+/* ─── PRODUCT CARD ─── */
+.product-card {
+  background: var(--bg-card); border-radius: var(--radius);
+  border: 1px solid var(--border); cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+.product-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-light);
+  transform: translateY(-4px);
+}
+.card-image {
+  position: relative; overflow: hidden;
+  background: #0d0d0d; aspect-ratio: 4/3;
+}
+.card-image img {
+  width: 100%; height: 100%; object-fit: contain;
+  padding: 16px; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.product-card:hover .card-image img { transform: scale(1.05); }
+.card-badge {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--accent); color: #000;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+  padding: 5px 10px; border-radius: 4px; text-transform: uppercase;
+}
+.card-gradient {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+  background: linear-gradient(transparent, var(--bg-card));
+}
+.card-body { padding: 20px 20px 24px; }
+.card-meta { display: flex; align-items: center; gap: 8; margin-bottom: 6; }
+.card-category {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  color: var(--accent); text-transform: uppercase;
+}
+.card-speed {
+  font-size: 10px; color: var(--text-muted);
+  padding: 2px 8px; background: var(--bg-primary);
+  border-radius: 4px; font-weight: 500;
+}
+.card-body h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.01em; }
+.card-subtitle { font-size: 13px; color: var(--text-secondary); margin-bottom: 16px; font-weight: 300; }
+.card-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+.card-price-label { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 2px; }
+.card-price { font-size: 22px; font-weight: 700; color: var(--text-primary); }
+.card-arrow {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--border-light);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s; color: var(--text-secondary);
+  background: transparent; flex-shrink: 0;
+}
+.product-card:hover .card-arrow { background: var(--accent); color: #000; border-color: var(--accent); }
+
+/* ─── PRODUCT PAGE ─── */
+.breadcrumb {
+  display: flex; align-items: center; gap: 8;
+  font-size: 13px; color: var(--text-muted); padding: 16px 0;
+}
+.breadcrumb .back { color: var(--accent); font-weight: 500; cursor: pointer; }
+.product-layout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 56px); align-items: start;
+  padding-bottom: 64px;
+}
+@media (max-width: 900px) { .product-layout { grid-template-columns: 1fr; } }
+
+/* Gallery */
+.gallery-main {
+  background: var(--bg-card); border-radius: var(--radius);
+  border: 1px solid var(--border); overflow: hidden;
+  aspect-ratio: 4/3; display: flex; align-items: center;
+  justify-content: center; position: relative; margin-bottom: 12px;
+}
+.gallery-main-glow {
+  position: absolute; width: 250px; height: 250px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  filter: blur(60px); opacity: 0.3;
+}
+.gallery-main img {
+  max-width: 85%; max-height: 85%; object-fit: contain;
+  position: relative; z-index: 1;
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,0.4));
+}
+.gallery-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(0,0,0,0.5); border: 1px solid var(--border-light);
+  border-radius: 50%; width: 40px; height: 40px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-primary); z-index: 2; transition: background 0.2s;
+}
+.gallery-nav:hover { background: rgba(0,0,0,0.8); }
+.gallery-nav.prev { left: 12px; }
+.gallery-nav.next { right: 12px; }
+.gallery-thumbs { display: flex; gap: 8; overflow-x: auto; padding-bottom: 4px; }
+.gallery-thumb {
+  width: 72px; height: 54px; border-radius: var(--radius-xs);
+  border: 2px solid var(--border); overflow: hidden;
+  cursor: pointer; flex-shrink: 0; background: var(--bg-card);
+  transition: border-color 0.2s;
+}
+.gallery-thumb.active { border-color: var(--accent); }
+.gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Product Info */
+.product-availability {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.15em;
+  color: var(--accent); text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 6; margin-bottom: 12px;
+}
+.product-info h1 {
+  font-size: clamp(28px, 4vw, 42px); font-weight: 800;
+  letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 8px;
+}
+.product-info .description {
+  font-size: 15px; color: var(--text-secondary); line-height: 1.6;
+  font-weight: 300; margin-bottom: 24px; max-width: 460px;
+}
+.product-price-row {
+  display: flex; align-items: baseline; gap: 12;
+  margin-bottom: 28px; padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.product-price-row .price { font-size: 40px; font-weight: 700; }
+.product-price-row .tax { font-size: 14px; color: var(--text-muted); }
+
+/* Color Selector */
+.color-selector { margin-bottom: 28px; }
+.color-selector label {
+  font-size: 13px; font-weight: 500; color: var(--text-secondary);
+  display: block; margin-bottom: 12px;
+}
+.color-selector label span { color: var(--text-primary); }
+.color-dots { display: flex; gap: 10px; }
+.color-dot {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 3px solid transparent; cursor: pointer;
+  transition: all 0.2s; outline: none;
+}
+.color-dot.active { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Actions */
+.product-actions { display: flex; gap: 12; margin-bottom: 32px; flex-wrap: wrap; }
+.btn-add-cart {
+  flex: 1; min-width: 200; background: var(--accent); color: #000;
+  border: none; border-radius: var(--radius-sm);
+  padding: 16px 24px; font-size: 15px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 8;
+  transition: box-shadow 0.3s;
+}
+.btn-add-cart:hover { box-shadow: 0 0 30px var(--accent-glow-strong); }
+.btn-consult {
+  padding: 16px 24px; border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm); color: var(--text-primary);
+  font-size: 14px; font-weight: 500; background: none;
+  display: flex; align-items: center; gap: 8;
+  transition: border-color 0.2s;
+}
+.btn-consult:hover { border-color: var(--text-muted); }
+
+/* Highlights */
+.highlights-box, .specs-box {
+  background: var(--bg-card); border-radius: var(--radius-sm);
+  border: 1px solid var(--border); margin-bottom: 24px;
+}
+.highlights-box h3, .specs-box h3 {
+  font-size: 14px; font-weight: 600; padding: 20px 24px 0;
+  margin-bottom: 16px; letter-spacing: 0.02em;
+}
+.highlights-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px 16px; padding: 0 24px 24px;
+}
+.highlight-item {
+  display: flex; align-items: center; gap: 8;
+  font-size: 13px; color: var(--text-secondary);
+}
+
+/* Specs */
+.spec-row {
+  display: flex; justify-content: space-between;
+  padding: 12px 24px; font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+.spec-row:nth-child(even) { background: rgba(255,255,255,0.01); }
+.spec-key { color: var(--text-muted); text-transform: capitalize; }
+.spec-val { color: var(--text-primary); font-weight: 500; font-size: 12px; text-align: right; }
+
+/* Shipping Cards */
+.shipping-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px; padding-bottom: 64px;
+}
+.shipping-card {
+  background: var(--bg-card); border-radius: var(--radius-sm);
+  border: 1px solid var(--border); padding: 24px;
+}
+.shipping-card .icon { color: var(--accent); margin-bottom: 12px; }
+.shipping-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.shipping-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; font-weight: 300; }
+
+/* Related */
+.related-section { padding-bottom: 80px; }
+.related-section h2 { font-size: 24px; font-weight: 700; margin-bottom: 24px; letter-spacing: -0.01em; }
+
+/* ─── FOOTER ─── */
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-secondary);
+  padding: 56px clamp(16px, 4vw, 48px) 32px;
+}
+.footer-grid {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px; margin-bottom: 48px;
+}
+.footer-about img { height: 34px; margin-bottom: 16px; object-fit: contain; }
+.footer-about p {
+  font-size: 13px; color: var(--text-muted); line-height: 1.7;
+  max-width: 300px; font-weight: 300;
+}
+.footer h4 {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px;
+}
+.footer-link {
+  font-size: 14px; color: var(--text-secondary); margin-bottom: 10px;
+  cursor: pointer; font-weight: 300; transition: color 0.2s;
+}
+.footer-link:hover { color: var(--text-primary); }
+.footer-contact a, .footer-contact div {
+  display: flex; align-items: flex-start; gap: 10;
+  color: var(--text-secondary); font-size: 14px;
+  font-weight: 300; margin-bottom: 12px;
+}
+.footer-bottom {
+  max-width: 1320px; margin: 0 auto;
+  border-top: 1px solid var(--border); padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+  font-size: 12px; color: var(--text-muted); font-weight: 300;
+}
+
+/* ─── PAGE TOGGLE ─── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ─── HELPERS ─── */
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <img src="https://elektrobest.de/wp-content/uploads/2025/04/logo-790-png.png" alt="ElektroBest" class="header-logo" onclick="showPage('home')">
+    <nav class="header-nav">
+      <a href="#" onclick="showPage('home')" id="nav-home" class="active">Startseite</a>
+      <a href="#" onclick="showPage('product')" id="nav-product">Fahrzeuge</a>
+      <a href="#">Über uns</a>
+      <a href="#">Kontakt</a>
+    </nav>
+    <div class="header-right">
+      <a href="tel:01772826539" class="header-phone">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="mono header-phone-text">0177 282 6539</span>
+      </a>
+      <button class="btn-cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="header-spacer"></div>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div class="page active" id="page-home">
+<div class="page-enter">
+
+  <!-- HERO -->
+  <section class="container hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Elektromobilität seit 2010</span>
+      </div>
+      <h1>
+        Dein nächstes <span class="gradient">Elektrofahrzeug</span> wartet.
+      </h1>
+      <p>Günstige Elektrofahrzeuge mit COC &amp; CE Zertifikat. Probefahrt vor Ort in Korschenbroich – sofort mitnehmen. Lieferung europaweit.</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary">
+          Fahrzeuge entdecken
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="tel:01772826539" class="btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Jetzt anrufen
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <section class="container">
+    <div class="trust-bar">
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><h4>COC &amp; CE zertifiziert</h4><p>EU-Betriebserlaubnis</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div><h4>Europaweiter Versand</h4><p>Deutschland ab 350 €</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div><h4>Sofort verfügbar</h4><p>Probefahrt vor Ort</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><h4>Persönliche Beratung</h4><p>Mo–Sa erreichbar</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCT -->
+  <section class="container">
+    <div class="featured" onclick="showPage('product')">
+      <div class="featured-info">
+        <span class="featured-label">★ Highlight-Modell 2025</span>
+        <h2>GAO Luxus<br>Kleinwagen</h2>
+        <p class="desc">5 Türen · 4 Sitze · Echte Klimaanlage · Elektrische Fensterheber · Rückfahrkamera · 6 kW Motor · bis 120 km Reichweite</p>
+        <div class="featured-price">
+          <span class="mono amount">11.500 €</span>
+          <span class="tax">inkl. MwSt.</span>
+        </div>
+        <button class="btn-primary" style="align-self:flex-start">
+          Jetzt ansehen
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+      <div class="featured-image">
+        <div class="featured-image-glow"></div>
+        <img src="https://elektrobest.de/wp-content/uploads/2024/03/1-4-600x458.webp" alt="GAO">
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="container" id="products">
+    <div class="products-header">
+      <div>
+        <h2>Alle Fahrzeuge</h2>
+        <p class="count">8 Modelle · ab 4.000 € · sofort verfügbar</p>
+      </div>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">Alle</button>
+        <button class="filter-tab" data-filter="ElektroAuto">ElektroAuto</button>
+        <button class="filter-tab" data-filter="KabinenRoller">KabinenRoller</button>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+</div><!-- /page-enter -->
+
+<!-- FOOTER (HOME) -->
+<footer class="footer" id="footer-home"></footer>
+</div>
+
+<!-- ═══════════════ PRODUCT PAGE ═══════════════ -->
+<div class="page" id="page-product">
+<div class="page-enter">
+
+  <div class="container">
+    <div class="breadcrumb">
+      <span class="back" onclick="showPage('home')">← Zurück</span>
+      <span>/</span><span>Elektroauto</span><span>/</span>
+      <span style="color:var(--text-secondary)">GAO</span>
+    </div>
+  </div>
+
+  <section class="container">
+    <div class="product-layout">
+      <!-- GALLERY -->
+      <div>
+        <div class="gallery-main" id="galleryMain">
+          <div class="gallery-main-glow"></div>
+          <img id="mainImage" src="https://elektrobest.de/wp-content/uploads/2024/03/1-4-600x458.webp" alt="GAO">
+          <button class="gallery-nav prev" onclick="prevImage()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="gallery-nav next" onclick="nextImage()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+        <div class="gallery-thumbs" id="galleryThumbs"></div>
+      </div>
+
+      <!-- INFO -->
+      <div class="product-info">
+        <div class="product-availability">
+          <span class="pulse-dot"></span>
+          Sofort lieferbar · 2025 Sondermodell
+        </div>
+        <h1>E-Auto Kleinwagen<br>GAO</h1>
+        <p class="description">Modell GAO – der Luxus-Kleinwagen unter unseren Elektrofahrzeugen. 5 Türen, echte Klimaanlage, elektrische Fensterheber und Rückfahrkamera mit großem Display.</p>
+        <div class="product-price-row">
+          <span class="mono price">11.500 €</span>
+          <span class="tax">inkl. MwSt.</span>
+        </div>
+
+        <!-- Colors -->
+        <div class="color-selector">
+          <label>Farbe: <span id="colorName">Pink</span></label>
+          <div class="color-dots" id="colorDots"></div>
+        </div>
+
+        <!-- Actions -->
+        <div class="product-actions">
+          <button class="btn-add-cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            In den Warenkorb
+          </button>
+          <a href="tel:01772826539" class="btn-consult">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Beratung
+          </a>
+        </div>
+
+        <!-- Highlights -->
+        <div class="highlights-box">
+          <h3>Highlights</h3>
+          <div class="highlights-grid" id="highlightsGrid"></div>
+        </div>
+
+        <!-- Specs -->
+        <div class="specs-box">
+          <h3>Technische Daten</h3>
+          <div id="specsTable"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shipping -->
+  <section class="container">
+    <div class="shipping-grid">
+      <div class="shipping-card">
+        <div class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h4>Abholung</h4>
+        <p>Friedrich-Ebert-Straße 5, 41352 Korschenbroich. Bitte 1 Stunde vorher anrufen.</p>
+      </div>
+      <div class="shipping-card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <h4>Versand Deutschland</h4>
+        <p>Lieferung innerhalb Deutschlands für 350 €. Barzahlung bei Abholung möglich.</p>
+      </div>
+      <div class="shipping-card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h4>Versand Ausland</h4>
+        <p>Europaweiter Versand für 550 €. Für nicht-EU Käufer: Verzollung kann nötig sein.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related -->
+  <section class="container related-section">
+    <h2>Ähnliche Fahrzeuge</h2>
+    <div class="products-grid" id="relatedGrid"></div>
+  </section>
+
+</div><!-- /page-enter -->
+
+<!-- FOOTER (PRODUCT) -->
+<footer class="footer" id="footer-product"></footer>
+</div>
+
+<!-- ═══════════════ JAVASCRIPT ═══════════════ -->
+<script>
+// ─── DATA ───
+const PRODUCTS = [
+  { id:"gao", name:"GAO", subtitle:"E-Auto Kleinwagen 6kW", speed:"bis 65 km/h", price:"11.500", category:"ElektroAuto", badge:"NEU", image:"https://elektrobest.de/wp-content/uploads/2024/03/1-4-600x458.webp" },
+  { id:"mengwang4", name:"MengWang 4", subtitle:"E-Auto Kleinwagen", speed:"bis 45 km/h", price:"7.000", category:"ElektroAuto", image:"https://elektrobest.de/wp-content/uploads/2024/02/MengWang-4-Black-600x600.webp" },
+  { id:"mbai", name:"M-Bai", subtitle:"E-Auto Kleinwagen 3kW", speed:"bis 45 km/h", price:"9.000", category:"ElektroAuto", image:"https://elektrobest.de/wp-content/uploads/2024/02/Beige-600x600.webp" },
+  { id:"j2", name:"Jinma J2", subtitle:"E-Auto Kleinwagen", speed:"bis 45 km/h", price:"7.000", category:"ElektroAuto", image:"https://elektrobest.de/wp-content/uploads/2024/02/850-1-600x448.webp" },
+  { id:"ivana", name:"iVana", subtitle:"E-Auto Kleinwagen 3kW", speed:"bis 45 km/h", price:"6.000", category:"ElektroAuto", image:"https://elektrobest.de/wp-content/uploads/2025/05/Weiss-105Ah-600x600.jpg" },
+  { id:"j1", name:"Jinma J1", subtitle:"3 Rad KabinenRoller", speed:"bis 45 km/h", price:"7.500", category:"KabinenRoller", image:"https://elektrobest.de/wp-content/uploads/2025/04/j1-600x600.png" },
+  { id:"futura4", name:"Zukunft 4", subtitle:"Futura 4 Kleinwagen", speed:"bis 45 km/h", price:"7.000", category:"ElektroAuto", image:"https://elektrobest.de/wp-content/uploads/2024/02/1-3-600x422.webp" },
+  { id:"vogel4", name:"Vogel 4", subtitle:"4 Rad KabinenRoller", speed:"bis 25 km/h", price:"4.000", category:"KabinenRoller", image:"https://elektrobest.de/wp-content/uploads/2024/02/1-2-600x600.webp" },
+];
+
+const GAO_IMAGES = [
+  "https://elektrobest.de/wp-content/uploads/2024/03/1-4-600x458.webp",
+  "https://elektrobest.de/wp-content/uploads/2024/03/20240313_165005-600x385.webp",
+  "https://elektrobest.de/wp-content/uploads/2024/03/20240313_165230-600x651.jpg",
+  "https://elektrobest.de/wp-content/uploads/2024/03/20240313_165652-600x653.jpg",
+  "https://elektrobest.de/wp-content/uploads/2024/03/20240313_165807-600x538.jpg",
+];
+
+const GAO_FEATURES = ["Echte Klimaanlage","Elektrische Fensterheber","Rückfahrkamera 7\" LCD","Bluetooth · FM · USB","Zentralverriegelung","Sport-Taste (65 km/h)","COC EU-Betriebserlaubnis","McPherson Aufhängung"];
+
+const GAO_SPECS = {Motor:"6 kW AC",Batterie:"128 Ah LiFePo4 · 72V",Reichweite:"bis 120 km",Ladezeit:"6–8 Stunden",Sitze:"4 Personen · 5 Türen",Gewicht:"416 kg (ohne Batterie)",Abmessung:"2850 × 1400 × 1540 mm",Bremsen:"Scheibenbremsen vorne",Antrieb:"Heckantrieb",Reifen:"145/70 R12 M+S"};
+
+const COLORS = [{name:"Pink",hex:"#e91e8c"},{name:"Grün",hex:"#4ade80"},{name:"Blau",hex:"#3b82f6"},{name:"Weiß",hex:"#e8e8e8"}];
+
+const SVG_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const SVG_ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+
+// ─── FOOTER HTML ───
+const FOOTER_HTML = `
+<div class="footer-grid">
+  <div class="footer-about">
+    <img src="https://elektrobest.de/wp-content/uploads/2025/04/logo-790-png.png" alt="ElektroBest">
+    <p>Seit 2010 bieten wir Elektrofahrzeuge der besten chinesischen Hersteller in europäischer Qualität an. Alle Modelle mit COC oder CE Zertifikat.</p>
+  </div>
+  <div>
+    <h4>Kategorien</h4>
+    <div class="footer-link">ElektroAuto</div><div class="footer-link">KabinenRoller</div>
+    <div class="footer-link">ElektroScooter</div><div class="footer-link">Reisemobil</div>
+    <div class="footer-link">ElektroDreiRad</div><div class="footer-link">ZAPPY!</div>
+  </div>
+  <div>
+    <h4>Informationen</h4>
+    <div class="footer-link">Mein Konto</div><div class="footer-link">AGB</div>
+    <div class="footer-link">Zahlung und Versand</div><div class="footer-link">Impressum</div>
+    <div class="footer-link">Widerrufsbelehrung</div>
+  </div>
+  <div>
+    <h4>Kontakt</h4>
+    <div class="footer-contact">
+      <a href="tel:01772826539"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 0177 282 6539</a>
+      <a href="mailto:info@elektrobest.de"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> info@elektrobest.de</a>
+      <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="margin-top:2px;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Friedrich-Ebert-Str. 5<br>41352 Korschenbroich</div>
+    </div>
+  </div>
+</div>
+<div class="footer-bottom">
+  <span>© 2025 ElektroBest. Alle Rechte vorbehalten.</span>
+  <span>Günstige Elektrofahrzeuge · Korschenbroich, Deutschland</span>
+</div>`;
+
+// ─── INIT ───
+document.getElementById('footer-home').innerHTML = FOOTER_HTML;
+document.getElementById('footer-product').innerHTML = FOOTER_HTML;
+
+// ─── CARD RENDERER ───
+function renderCard(p) {
+  return `<div class="product-card fade-up" onclick="${p.id === 'gao' ? "showPage('product')" : ''}">
+    <div class="card-image">
+      <img src="${p.image}" alt="${p.name}">
+      ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+      <div class="card-gradient"></div>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="card-category">${p.category}</span>
+        <span class="card-speed">${p.speed}</span>
+      </div>
+      <h3>${p.name}</h3>
+      <p class="card-subtitle">${p.subtitle}</p>
+      <div class="card-footer">
+        <div>
+          <span class="card-price-label">ab</span>
+          <span class="mono card-price">${p.price} €</span>
+        </div>
+        <div class="card-arrow">${SVG_ARROW}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─── RENDER HOME GRID ───
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const items = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+  grid.innerHTML = items.map(renderCard).join('');
+}
+renderProducts('all');
+
+// ─── FILTER TABS ───
+document.getElementById('filterTabs').addEventListener('click', e => {
+  if (!e.target.classList.contains('filter-tab')) return;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  e.target.classList.add('active');
+  renderProducts(e.target.dataset.filter);
+});
+
+// ─── RELATED PRODUCTS ───
+document.getElementById('relatedGrid').innerHTML =
+  PRODUCTS.filter(p => p.id !== 'gao' && p.category === 'ElektroAuto').slice(0, 4).map(renderCard).join('');
+
+// ─── GALLERY ───
+let currentImg = 0;
+function updateGallery() {
+  document.getElementById('mainImage').src = GAO_IMAGES[currentImg];
+  document.querySelectorAll('.gallery-thumb').forEach((t, i) => {
+    t.classList.toggle('active', i === currentImg);
+  });
+}
+function prevImage() { currentImg = currentImg > 0 ? currentImg - 1 : GAO_IMAGES.length - 1; updateGallery(); }
+function nextImage() { currentImg = currentImg < GAO_IMAGES.length - 1 ? currentImg + 1 : 0; updateGallery(); }
+
+document.getElementById('galleryThumbs').innerHTML = GAO_IMAGES.map((img, i) =>
+  `<div class="gallery-thumb ${i===0?'active':''}" onclick="currentImg=${i};updateGallery()">
+    <img src="${img}" alt="">
+  </div>`
+).join('');
+
+// ─── COLORS ───
+let currentColor = 0;
+document.getElementById('colorDots').innerHTML = COLORS.map((c, i) =>
+  `<button class="color-dot ${i===0?'active':''}" style="background:${c.hex}" onclick="selectColor(${i})"></button>`
+).join('');
+function selectColor(i) {
+  currentColor = i;
+  document.getElementById('colorName').textContent = COLORS[i].name;
+  document.querySelectorAll('.color-dot').forEach((d, j) => d.classList.toggle('active', j === i));
+}
+
+// ─── HIGHLIGHTS ───
+document.getElementById('highlightsGrid').innerHTML = GAO_FEATURES.map(f =>
+  `<div class="highlight-item">${SVG_CHECK} ${f}</div>`
+).join('');
+
+// ─── SPECS ───
+document.getElementById('specsTable').innerHTML = Object.entries(GAO_SPECS).map(([k, v]) =>
+  `<div class="spec-row"><span class="spec-key">${k}</span><span class="mono spec-val">${v}</span></div>`
+).join('');
+
+// ─── PAGE NAVIGATION ───
+function showPage(page) {
+  document.getElementById('page-home').classList.toggle('active', page === 'home');
+  document.getElementById('page-product').classList.toggle('active', page === 'product');
+  document.getElementById('nav-home').classList.toggle('active', page === 'home');
+  document.getElementById('nav-product').classList.toggle('active', page === 'product');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── HEADER SCROLL ───
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', window.scrollY > 30);
+});
+</script>
+</body>
+</html>
